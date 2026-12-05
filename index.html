@@ -315,7 +315,7 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
 
-  /* ============ ODU EJÉ ============ */
+  /* ============ ODU EJÉ — texto sobreposto ocupando toda a imagem ============ */
   .odu-wrap {
     position: relative;
     border-radius: 28px;
@@ -323,44 +323,71 @@
     border: 1px solid rgba(255,255,255,0.35);
     box-shadow: var(--sombra);
     background: var(--foto-bg);
+    min-height: 520px;
+    display: flex;
+    align-items: stretch;
   }
+
   .odu-wrap img {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
-    max-height: 640px;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
     object-position: center;
+    z-index: 1;
     transition: transform 1.2s ease;
   }
-  .odu-wrap:hover img { transform: scale(1.02); }
+
+  .odu-wrap:hover img { transform: scale(1.04); }
+
   .odu-overlay {
     position: relative;
-    padding: 30px 35px 35px;
-    background: linear-gradient(180deg, rgba(42,107,111,0.15) 0%, rgba(42,107,111,0.90) 100%);
     z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px 45px 40px;
+    background: linear-gradient(
+      180deg,
+      rgba(20,50,55,0.10) 0%,
+      rgba(20,50,55,0.55) 45%,
+      rgba(20,50,55,0.92) 100%
+    );
     text-align: left;
   }
+
   .odu-overlay h3 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2em; color: var(--dourado-claro);
-    margin-bottom: 8px; font-weight: 700;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    font-size: 2.4em;
+    color: var(--dourado-claro);
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.6);
   }
+
   .odu-overlay .data {
     display: inline-block;
     font-family: 'Cinzel', serif;
-    font-size: 1em; color: #1a2a2a;
+    font-size: 1em;
+    color: #1a2a2a;
     background: linear-gradient(135deg, var(--dourado-claro), var(--dourado));
-    padding: 6px 18px; border-radius: 30px;
-    letter-spacing: 3px; margin-bottom: 14px;
+    padding: 7px 20px;
+    border-radius: 30px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
     font-weight: 700;
-    box-shadow: 0 6px 20px rgba(232,201,106,0.45);
+    box-shadow: 0 6px 20px rgba(232,201,106,0.55);
+    align-self: flex-start;
   }
+
   .odu-overlay p {
-    max-width: 720px; color: #ffffff;
-    font-size: 0.98em;
-    text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+    max-width: 800px;
+    color: #ffffff;
+    font-size: 1em;
+    line-height: 1.75;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.5);
   }
 
   /* ============ ORÁCULOS ============ */
@@ -556,9 +583,11 @@
     .identidade { padding: 40px 30px; }
     .oraculos-grid { grid-template-columns: 1fr; }
     .local-container { grid-template-columns: 1fr; }
-    .odu-overlay { padding: 26px 22px 28px; }
-    .odu-overlay h3 { font-size: 1.7em; }
     .orixas-bloco img { max-height: none; }
+    .odu-wrap { min-height: 460px; }
+    .odu-overlay { padding: 32px 28px 32px; }
+    .odu-overlay h3 { font-size: 1.9em; }
+    .odu-overlay p { font-size: 0.95em; }
   }
   @media (max-width: 768px) {
     header { padding: 60px 20px 55px; }
@@ -582,6 +611,10 @@
     .orixas-legenda { gap: 10px 18px; }
     .orixas-legenda span { font-size: 0.78em; letter-spacing: 1px; }
     .oraculo-imagem { aspect-ratio: 1 / 1; }
+    .odu-wrap { min-height: 400px; }
+    .odu-overlay { padding: 26px 22px 26px; }
+    .odu-overlay h3 { font-size: 1.6em; }
+    .odu-overlay p { font-size: 0.9em; }
   }
   @media (max-width: 480px) {
     .container { padding: 50px 15px; }
@@ -589,9 +622,12 @@
     .identidade { padding: 30px 20px; }
     .identidade-texto .nome { font-size: 1.15em; letter-spacing: 2px; }
     .oraculo-conteudo { padding: 26px 22px 28px; }
-    .odu-overlay h3 { font-size: 1.4em; }
-    .odu-overlay p { font-size: 0.88em; }
     .info-agendamento { padding: 24px 20px; }
+    .odu-wrap { min-height: 380px; }
+    .odu-overlay { padding: 24px 18px 24px; }
+    .odu-overlay h3 { font-size: 1.4em; }
+    .odu-overlay p { font-size: 0.85em; }
+    .odu-overlay .data { font-size: 0.85em; padding: 6px 16px; letter-spacing: 2px; }
   }
 </style>
 </head>
@@ -640,7 +676,7 @@
   <section id="inicio" class="reveal">
     <div class="identidade">
       <div class="identidade-texto">
-        <div class="nome">Egbomi<br>Rose Ty Ogunté</div>
+        <div class="nome">Rose<br>Egbomi Ty Ogunté</div>
         <h2>Bem-vindo(a) ao meu espaço sagrado</h2>
         <p>Sou <span class="destaque">Egbomi Rose Ty Ogunté</span>, iniciada há mais de sete anos no <span class="destaque">ÀÀFÌÍN ỌBA ELÉÈMÍI L’ÓKÈ ALÁADÉ BAÀYÒNNÍ</span>, pelo Pai Jean Marius ty Xangô, casa de axé onde fui iniciada e recebi <span class="destaque">Cargo de Yarubá</span>.</p>
         <p>Hoje dedico meu caminho ao atendimento espiritual por meio de dois oráculos: o <span class="destaque">Jogo de Búzios</span> e o <span class="destaque">Baralho Cigano</span> — ferramentas que me permitem olhar para o seu caminho com clareza, acolhimento e respeito.</p>
